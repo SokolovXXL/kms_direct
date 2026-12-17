@@ -1182,7 +1182,7 @@ if (sendForm) {
     // Только текст
     else if (body) {
       try {
-        const msg = await api(`/api/conversations/${currentConversationId}/messages`, {
+        const msg = await api(`/api/conversations/${state.currentConversationId}/messages`, {
           method: 'POST',
           body: JSON.stringify({ body, replyToId }),
         });
@@ -1335,7 +1335,7 @@ async function sendCompositeMessage(text, files, replyToId) {
       text: text,
       files: uploadedFiles
     };
-    const msg = await api(`/api/conversations/${currentConversationId}/messages`, {
+    const msg = await api(`/api/conversations/${state.currentConversationId}/messages`, {
       method: 'POST',
       body: JSON.stringify({ body: JSON.stringify(compositeBody), replyToId }),
     });
@@ -2008,7 +2008,7 @@ async function sendGallery(files, replyToId) {
   };
 
   try {
-    const msg = await api(`/api/conversations/${currentConversationId}/messages`, {
+    const msg = await api(`/api/conversations/${state.currentConversationId}/messages`, {
       method: 'POST',
       body: JSON.stringify({ body: JSON.stringify(galleryMessage), replyToId }),
     });

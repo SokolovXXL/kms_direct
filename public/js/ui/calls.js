@@ -110,7 +110,7 @@ export async function startCall() {
     }
     else if (conversation.isGroup) {
       try {
-        const groupData = await api(`/api/groups/${currentConversationId}`);
+        const groupData = await api(`/api/groups/${state.currentConversationId}`);
         const members = groupData.participants;
         for (const member of members) {
           if (member.id !== state.currentUser.id) {
@@ -385,7 +385,7 @@ export async function endCall() {
       sendSignalingMessage('call-ended', { targetUserId: conversation.otherUser.id, conversationId: state.currentConversationId });
     } else if (conversation.isGroup) {
       try {
-        const groupData = await api(`/api/groups/${currentConversationId}`);
+        const groupData = await api(`/api/groups/${state.currentConversationId}`);
         const members = groupData.participants;
         for (const member of members) {
           if (member.id !== state.currentUser.id) {
