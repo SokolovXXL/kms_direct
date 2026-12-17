@@ -3,6 +3,7 @@
 // ==========================================
 
 import { API, state, $, show, hide } from '../state.js';
+import { api } from '../api.js';
 import { showToast } from '../utils.js';
 import { selectConversation } from './sidebar.js';
 

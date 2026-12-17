@@ -2,10 +2,12 @@
 // Modals: Friends, Profile, Password, Delete Account, Groups & Channels
 // ==========================================
 
-import { state, $, show, hide } from '../state.js';
+import { state, $, show, hide, isMobile } from '../state.js';
 import { api, stopNotificationStream } from '../api.js';
 import { escapeHtml, copyToClipboard, showToast } from '../utils.js';
-import { loadConversationList, selectConversation } from './sidebar.js';
+import { loadConversationList, selectConversation, showChat, showSidebar } from './sidebar.js';
+import { adjustChatMessagesPadding } from './chat.js';
+import { endCall } from './calls.js';
 import { renderScreen } from '../main.js';
 
 // ---- Friends modal ----

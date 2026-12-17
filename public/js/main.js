@@ -2,7 +2,7 @@
 // Application Entry Point: Auth, Screen Routing & Initialization
 // ==========================================
 
-import { state, $, show, hide, isMobile } from './state.js';
+import { state, $, show, hide, isMobile, replyCancel } from './state.js';
 import {
   api,
   startNotificationStream,
@@ -19,6 +19,8 @@ import {
   clearReplyTo,
   renderFilePreviews,
   updateSendFormPosition,
+  setReplyTo,
+  showContextMenuAt,
 } from './ui/chat.js';
 import {
   showSidebar,
@@ -27,7 +29,7 @@ import {
   restoreLastConversation,
   loadNotificationCount,
 } from './ui/sidebar.js';
-import { checkAndAddFriendFromUrl, processInviteJoin } from './ui/modals.js';
+import { checkAndAddFriendFromUrl, processInviteJoin, addFriendByCode } from './ui/modals.js';
 import { initSignalingChannel, endCall } from './ui/calls.js';
 
 export function showAuthError(msg) {

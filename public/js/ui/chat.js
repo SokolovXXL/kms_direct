@@ -533,7 +533,7 @@ export function handleTypingEvent(data) {
   }
 }
 
-function showTypingIndicator(displayName, conversation) {
+export function showTypingIndicator(displayName, conversation) {
   const statusEl = $('#chat-status');
   if (!statusEl) return;
   if (!conversation.isGroup) {
@@ -932,7 +932,7 @@ function clearLongPress() {
   state.longPressTarget = null;
 }
 
-function showContextMenuAt(message, clientX, clientY) {
+export function showContextMenuAt(message, clientX, clientY) {
   if (state.contextMenu && !state.contextMenu.classList.contains('hidden') && state.currentContextMessage === message) {
     hideContextMenu();
     return;

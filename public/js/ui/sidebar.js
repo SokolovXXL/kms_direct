@@ -11,6 +11,8 @@ import {
   clearReplyTo,
   adjustChatMessagesPadding,
   updateChatMessagesPaddingBottom,
+  scrollMessagesToBottom,
+  showTypingIndicator,
 } from './chat.js';
 import { showGroupInfoButton, hideGroupInfoButton } from './modals.js';
 

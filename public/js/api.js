@@ -2,8 +2,8 @@
 // HTTP API Client, SSE Notification Stream & Web Push
 // ==========================================
 
-import { API, state, publicVapidKey } from './state.js';
-import { playNotificationSound, urlBase64ToUint8Array } from './utils.js';
+import { API, state, $, show, hide, isMobile, publicVapidKey } from './state.js';
+import { playNotificationSound, urlBase64ToUint8Array, showToast } from './utils.js';
 import {
   appendMessageToChat,
   scrollMessagesToBottom,
@@ -18,7 +18,9 @@ import {
   updateSidebarPreviewAfterDeletion,
   updateBadgeFromCache,
   loadNotificationCount,
+  showSidebar,
 } from './ui/sidebar.js';
+import { hideGroupInfoButton } from './ui/modals.js';
 
 export async function api(path, options = {}) {
   const res = await fetch(API + path, {
