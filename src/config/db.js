@@ -1,14 +1,33 @@
+const dns = require('dns');
 const { Pool } = require('pg');
 
-const isRender = !!process.env.RENDER;
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
+
+function getSslConfig() {
+  const url = process.env.DATABASE_URL || '';
+  if (!url || url.includes('sslmode=disable')) return false;
+  try {
+    const hostname = new URL(url).hostname;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') return false;
+    // Render internal DB URLs have no dots (e.g. dpg-xxxxx-a)
+    if (process.env.RENDER && !hostname.includes('.')) return false;
+  } catch {
+    if (process.env.RENDER) return false;
+  }
+  return { rejectUnauthorized: false };
+}
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: isRender ? false : { rejectUnauthorized: false },
-  connectionTimeoutMillis: 10000,
+  ssl: getSslConfig(),
+  connectionTimeoutMillis: 15000,
   statement_timeout: 30000,
   max: 20,
   idleTimeoutMillis: 30000,
+  keepAlive: true,
+  keepAliveInitialDelayMillis: 10000,
 });
 
 pool.on('connect', (client) => {
