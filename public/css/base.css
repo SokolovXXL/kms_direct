@@ -114,9 +114,16 @@ select:focus-visible {
   justify-content: center;
   padding: 20px;
   overflow-y: auto;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(43, 122, 111, 0.08), transparent 48%),
-    var(--bg);
+  background: url('/images/fon_menu.jpg') center/cover no-repeat;
+  background-color: var(--bg);
+}
+
+#auth-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 17, 20, 0.62);
+  z-index: 0;
 }
 
 .auth-card {
