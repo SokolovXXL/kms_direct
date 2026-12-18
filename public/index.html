@@ -15,26 +15,42 @@
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div id="app">
     <!-- Экран авторизации -->
     <div id="auth-screen">
-      <div class="auth-card glass">
-        <div class="auth-tabs">
-          <button class="auth-tab active" data-tab="login">Вход</button>
-          <button class="auth-tab" data-tab="register">Регистрация</button>
+      <div class="auth-card">
+        <div class="auth-brand">
+          <img src="/images/ksmgif.gif" alt="Мессенджер" class="auth-logo" />
+          <p class="auth-subtitle">Личные чаты, группы и звонки без лишнего шума</p>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-tab="login" role="tab">Вход</button>
+          <button type="button" class="auth-tab" data-tab="register" role="tab">Регистрация</button>
         </div>
         <form id="login-form" class="auth-form active">
-          <input type="text" id="login-username" placeholder="Имя пользователя" autocomplete="username" required />
-          <input type="password" id="login-password" placeholder="Пароль" autocomplete="current-password" required />
-          <button type="submit">Войти</button>
+          <div class="field">
+            <label for="login-username">Логин</label>
+            <input type="text" id="login-username" placeholder="Ваш логин" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <input type="password" id="login-password" placeholder="Введите пароль" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-primary">Войти</button>
         </form>
         <form id="register-form" class="auth-form">
-          <input type="text" id="register-username" placeholder="Имя пользователя" autocomplete="username" required minlength="2" />
-          <input type="password" id="register-password" placeholder="Пароль" autocomplete="new-password" required />
-          <button type="submit">Создать аккаунт</button>
+          <div class="field">
+            <label for="register-username">Логин</label>
+            <input type="text" id="register-username" placeholder="От 2 символов" autocomplete="username" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="register-password">Пароль</label>
+            <input type="password" id="register-password" placeholder="Придумайте пароль" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="btn-primary">Создать аккаунт</button>
         </form>
         <p id="auth-error" class="auth-error"></p>
       </div>
@@ -43,71 +59,112 @@
     <!-- Основной интерфейс -->
     <div id="main-screen" class="hidden">
       <header class="header">
-        <button type="button" class="btn-menu" id="btn-menu">
-          <img src="/images/menu.png" alt="Меню" style="width:24px; height:24px;" />
+        <button type="button" class="btn-menu" id="btn-menu" title="Настройки профиля" aria-label="Настройки профиля">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
         </button>
         <img src="/images/ksmgif.gif" alt="Мессенджер" class="logo" />
         <span class="user-name" id="header-username"></span>
-        <button type="button" class="btn-header" id="btn-friends">Друзья</button>
-        <button type="button" class="btn-header" id="btn-groups">Группы</button>
-        <button type="button" class="btn-logout" id="btn-logout">Выйти</button>
+        <nav class="header-nav" aria-label="Разделы">
+          <button type="button" class="btn-header" id="btn-friends">Друзья</button>
+          <button type="button" class="btn-header" id="btn-groups">Группы</button>
+          <button type="button" class="btn-logout" id="btn-logout">Выйти</button>
+        </nav>
       </header>
+
       <div class="layout">
         <aside class="sidebar" id="sidebar">
-          <div class="sidebar-actions">
-            <button type="button" class="btn-primary" id="btn-create-group-btn" style="background:var(--surface-hover); color:var(--text);">Создать группу</button>
-           <button type="button" class="btn-primary" id="btn-create-channel" style="background:var(--surface-hover); color:var(--text);">Создать канал</button>
+          <div class="sidebar-header">
+            <span class="sidebar-title">Диалоги</span>
+            <div class="sidebar-actions">
+              <button type="button" class="btn-sidebar-action" id="btn-create-group-btn" title="Создать группу">+ Группа</button>
+              <button type="button" class="btn-sidebar-action" id="btn-create-channel" title="Создать канал">+ Канал</button>
+            </div>
           </div>
           <div id="dm-list" class="dm-list"></div>
         </aside>
+
         <main class="chat-area" id="chat-area">
           <div id="chat-placeholder" class="placeholder">
-            <p>Выберите чат или начните новое сообщение</p>
+            <div class="placeholder-inner">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <p class="placeholder-title">Выберите диалог слева</p>
+              <p class="placeholder-hint">Или добавьте друга по коду в разделе «Друзья»</p>
+            </div>
           </div>
+
           <div id="chat-active" class="hidden">
             <div class="chat-header" id="chat-header">
-              <span id="chat-with-name"></span>
-              <span id="chat-status" class="chat-status"></span>
-              <button type="button" class="btn-header" id="btn-call" title="Начать звонок" style="margin-left:auto;background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer;padding:0 10px;display:none;">
-                <img src="/images/call.png" alt="Звонок" style="width:20px; height:20px;" />
+              <div class="chat-header-meta">
+                <span id="chat-with-name"></span>
+                <span id="chat-status" class="chat-status"></span>
+              </div>
+              <button type="button" class="btn-call" id="btn-call" title="Начать звонок" aria-label="Начать звонок">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.19a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92z" />
+                </svg>
               </button>
             </div>
+
             <div class="chat-messages-wrapper" id="chat-messages-wrapper">
               <div id="messages-container">
                 <div id="messages-list"></div>
               </div>
             </div>
-            <div id="call-status-bar" class="hidden" style="background:var(--surface-hover);padding:0.75rem;text-align:center;border-top:1px solid var(--border);font-size:0.9rem;">
+
+            <div id="call-status-bar" class="call-status-bar hidden">
+              <span class="call-dot" aria-hidden="true"></span>
               <span id="call-status-text"></span>
-              <button type="button" id="btn-end-call" style="margin-left:1rem;padding:0.25rem 0.75rem;background:var(--danger);color:white;border:none;border-radius:4px;cursor:pointer;">
-                <img src="/images/end.png" alt="Завершить звонок" style="width:16px; height:16px;" />
-              </button>
+              <button type="button" id="btn-end-call" title="Завершить звонок" aria-label="Завершить звонок">Завершить</button>
             </div>
+
+            <div id="file-preview-list" class="file-preview-list"></div>
+
             <form id="send-form" class="send-form">
               <div id="reply-preview" class="reply-preview hidden">
                 <div class="reply-preview-content">
-                  <span class="reply-icon">↩️</span>
+                  <svg class="reply-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 14 4 9 9 4" />
+                    <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+                  </svg>
                   <div class="reply-info">
                     <strong id="reply-sender-name"></strong>
                     <span id="reply-text"></span>
                   </div>
-                  <button id="reply-cancel" class="reply-cancel">✕</button>
+                  <button type="button" id="reply-cancel" class="reply-cancel" aria-label="Отменить ответ">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
                 </div>
               </div>
-              <input type="text" id="message-input" placeholder="Введите сообщение..." autocomplete="off" />
-              <label for="file-input" id="file-label" style="cursor:pointer;background:var(--surface-hover);border:none;padding:0.5rem 1rem;border-radius:4px;color:var(--text);text-align:center;">
-                <img src="/images/file.png" alt="Файл" style="width:18px; height:18px; vertical-align:middle;" />
-              </label>
-              <input type="file" id="file-input" multiple style="display:none;" />
-              <button type="submit">
-                <img src="/images/send.png" alt="Отправить" style="width:20px; height:20px; vertical-align:middle;" />
-              </button>
+              <div class="send-form-row">
+                <label for="file-input" id="file-label" class="btn-attach" title="Прикрепить файл" aria-label="Прикрепить файл">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                  </svg>
+                </label>
+                <input type="file" id="file-input" multiple />
+                <input type="text" id="message-input" placeholder="Написать сообщение..." autocomplete="off" />
+                <button type="submit" class="btn-send" title="Отправить" aria-label="Отправить сообщение">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
             </form>
-            <div id="file-preview-list" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--border);"></div>
+
             <div id="file-type-menu" class="file-type-menu hidden">
               <div class="file-type-menu-content">
-                <button type="button" data-type="media">📷 Фото и видео</button>
-                <button type="button" data-type="all">📄 Другие файлы</button>
+                <button type="button" data-type="media">Фото и видео</button>
+                <button type="button" data-type="all">Документы и файлы</button>
               </div>
             </div>
             <audio id="remote-audio-stream" autoplay></audio>
@@ -120,14 +177,17 @@
     <div id="modal-friends" class="modal hidden">
       <div class="modal-content">
         <h2>Друзья</h2>
-        <p class="friend-code-row">
-          Мой код друга: <strong id="my-friend-code"></strong>
-          <button type="button" class="btn-copy" id="btn-copy-code">Копировать</button>
-          <button type="button" class="btn-copy" id="btn-share-link">Поделиться ссылкой</button>
-        </p>
-        <label class="add-friend-label">Добавить друга по коду</label>
+        <div class="friend-code-card">
+          <span class="friend-code-label">Ваш код для приглашения</span>
+          <div class="friend-code-row">
+            <strong id="my-friend-code"></strong>
+            <button type="button" class="btn-copy" id="btn-copy-code">Копировать</button>
+            <button type="button" class="btn-copy" id="btn-share-link">Ссылка</button>
+          </div>
+        </div>
+        <label class="add-friend-label" for="friend-code-input">Добавить друга по коду</label>
         <div class="add-friend-row">
-          <input type="text" id="friend-code-input" placeholder="Вставьте код друга" />
+          <input type="text" id="friend-code-input" placeholder="Вставьте код" />
           <button type="button" class="btn-primary" id="btn-add-friend">Добавить</button>
         </div>
         <p id="friends-error" class="auth-error"></p>
@@ -140,11 +200,11 @@
     <div id="modal-delete-confirm" class="modal hidden">
       <div class="modal-content">
         <h2>Удаление аккаунта</h2>
-        <p>Это действие нельзя отменить. Введите пароль для подтверждения.</p>
-        <input type="password" id="delete-password" placeholder="Ваш пароль" />
+        <p>Действие необратимо. Введите пароль для подтверждения.</p>
+        <input type="password" id="delete-password" placeholder="Текущий пароль" />
         <p id="delete-error" class="auth-error"></p>
         <div class="modal-actions">
-          <button type="button" class="btn-danger" id="btn-confirm-delete">Удалить мой аккаунт</button>
+          <button type="button" class="btn-danger" id="btn-confirm-delete">Удалить аккаунт</button>
         </div>
       </div>
     </div>
@@ -153,13 +213,15 @@
     <div id="modal-change-password" class="modal hidden">
       <div class="modal-content">
         <h2>Смена пароля</h2>
-        <p>Введите старый пароль и новый пароль (минимум 6 символов).</p>
-        <input type="password" id="change-old-password" placeholder="Старый пароль" />
-        <input type="password" id="change-new-password" placeholder="Новый пароль" style="margin-top: 0.5rem;" />
-        <input type="password" id="change-confirm-password" placeholder="Подтвердите новый пароль" style="margin-top: 0.5rem;" />
+        <p>Минимум 6 символов для нового пароля.</p>
+        <div class="modal-fields">
+          <input type="password" id="change-old-password" placeholder="Текущий пароль" />
+          <input type="password" id="change-new-password" placeholder="Новый пароль" />
+          <input type="password" id="change-confirm-password" placeholder="Повторите новый пароль" />
+        </div>
         <p id="change-password-error" class="auth-error"></p>
         <div class="modal-actions">
-          <button type="button" class="btn-primary" id="btn-confirm-change-password">Сменить пароль</button>
+          <button type="button" class="btn-primary" id="btn-confirm-change-password">Сохранить пароль</button>
         </div>
       </div>
     </div>
@@ -167,11 +229,11 @@
     <!-- Модалка: создание группы -->
     <div id="modal-create-group" class="modal hidden">
       <div class="modal-content">
-        <h2>Создать группу</h2>
-        <p>Выберите друзей для добавления</p>
-        <input type="text" id="group-title" placeholder="Название группы" style="width:100%; margin-bottom:1rem; padding:0.75rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
-        <div style="margin-bottom:0.5rem; color:var(--text-muted); font-size:0.9rem;">Выберите друзей:</div>
-        <ul id="group-friends-list" class="user-list" style="max-height:200px;"></ul>
+        <h2>Новая группа</h2>
+        <p>Укажите название и отметьте участников.</p>
+        <input type="text" id="group-title" placeholder="Название группы" />
+        <div class="field-caption">Друзья</div>
+        <ul id="group-friends-list" class="user-list modal-scroll-list"></ul>
         <p id="group-error" class="auth-error"></p>
         <div class="modal-actions">
           <button type="button" class="btn-primary" id="btn-create-group">Создать группу</button>
@@ -182,17 +244,18 @@
     <!-- Модалка: настройки профиля -->
     <div id="modal-profile" class="modal hidden">
       <div class="modal-content">
-        <h2>Настройки профиля</h2>
-        <p>Измените отображаемое имя (как вас видят другие)</p>
+        <h2>Профиль</h2>
+        <p>Отображаемое имя видят ваши собеседники.</p>
         <input type="text" id="profile-display-name" placeholder="Отображаемое имя" maxlength="50" />
         <p id="profile-error" class="auth-error"></p>
-        
-        <!-- Кнопка для вызова модалки смены пароля -->
-        <button type="button" class="btn-primary" id="btn-change-password" style="margin-top: 1rem; background: var(--surface-hover); color: var(--text);">Сменить пароль</button>
-        
-        <div class="delete-account-section" style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">Опасная зона</p>
-          <button type="button" class="btn-danger" id="btn-delete-account" style="width: 100%;">Удалить аккаунт</button>
+
+        <div class="modal-section">
+          <button type="button" class="btn-secondary" id="btn-change-password">Сменить пароль</button>
+        </div>
+
+        <div class="delete-account-section">
+          <p class="danger-label">Опасная зона</p>
+          <button type="button" class="btn-danger btn-full" id="btn-delete-account">Удалить аккаунт</button>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-primary" id="btn-save-display-name">Сохранить</button>
@@ -204,8 +267,8 @@
     <div id="modal-group-info" class="modal hidden">
       <div class="modal-content">
         <h2 id="group-info-title">Группа</h2>
-        <p>Участники:</p>
-        <ul id="group-members-list" class="user-list" style="max-height:200px;"></ul>
+        <p>Участники</p>
+        <ul id="group-members-list" class="user-list modal-scroll-list"></ul>
         <div class="modal-actions">
           <button type="button" class="btn-primary" id="btn-add-member">Добавить участника</button>
         </div>
@@ -216,9 +279,18 @@
     <div id="modal-add-member" class="modal hidden">
       <div class="modal-content">
         <h2>Добавить участника</h2>
-        <p>Выберите друга для добавления:</p>
-        <ul id="add-member-list" class="user-list" style="max-height:200px;"></ul>
+        <p>Выберите друга из списка:</p>
+        <ul id="add-member-list" class="user-list modal-scroll-list"></ul>
         <p id="add-member-error" class="auth-error"></p>
+        <div class="modal-actions"></div>
+      </div>
+    </div>
+
+    <!-- Модалка: список групп -->
+    <div id="modal-groups-list" class="modal hidden">
+      <div class="modal-content">
+        <h2>Группы</h2>
+        <ul id="groups-list" class="user-list modal-scroll-list-lg"></ul>
         <div class="modal-actions"></div>
       </div>
     </div>
@@ -227,9 +299,7 @@
     <div id="message-context-menu" class="context-menu hidden">
       <div class="context-menu-arrow"></div>
       <div class="context-menu-content">
-        <div class="context-menu-reactions">
-          <!-- Эмодзи вставляются через JS -->
-        </div>
+        <div class="context-menu-reactions"></div>
         <div class="context-menu-actions">
           <div class="context-menu-item" data-action="copy">Копировать</div>
           <div class="context-menu-item" data-action="delete">Удалить</div>
@@ -244,19 +314,9 @@
 
   <!-- Панель выбора эмодзи -->
   <div id="emoji-picker" class="emoji-picker hidden">
-    <div class="emoji-picker-content">
-      <!-- Эмодзи будут вставлены динамически -->
-    </div>
+    <div class="emoji-picker-content"></div>
   </div>
 
-  <!-- Модалка: список групп -->
-  <div id="modal-groups-list" class="modal hidden">
-    <div class="modal-content">
-      <h2>Ваши группы</h2>
-      <ul id="groups-list" class="user-list" style="max-height:300px;"></ul>
-      <div class="modal-actions"></div>
-    </div>
-  </div>
   <script type="module" src="/js/main.js"></script>
 </body>
 </html>
